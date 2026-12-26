@@ -163,3 +163,11 @@ export function duelLogHash(duel) {
 export function duelSteps(duel) {
   return duel.playings.flatMap((p) => p.log);
 }
+
+// One-line human summary of a finished duel, for lists and share text.
+export function duelSummary(duel) {
+  const a = duel.totalA;
+  const b = duel.totalB;
+  const verdict = a === b ? "draw" : `${a > b ? duel.botA : duel.botB} wins`;
+  return `${duel.botA} ${a} - ${b} ${duel.botB} (${verdict}, seed ${duel.seed}, log ${duel.logHash})`;
+}
